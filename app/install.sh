@@ -316,7 +316,7 @@ fi
 
 # Enable Wi-Fi radio and set regulatory domain (persistent)
 echo "Configuring Wi-Fi radio..."
-sudo raspi-config nonint do_wifi_country US
+sudo raspi-config nonint do_wifi_country US || echo "Warning: could not set Wi-Fi country, continuing"
 
 # Enable Pi 5 RTC battery charging at 3.0V when a backup battery is connected.
 RTC_CFG="/boot/firmware/config.txt"
