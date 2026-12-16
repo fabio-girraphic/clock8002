@@ -548,6 +548,14 @@ static-color=#505000
 second-color=#c80000
 countdown-color=#ff0000
 
+# Size of the round clock text, in percent (100 = original size)
+round-text-scale=95
+
+# Move the round clock text, in pixels of the 1080px clock.
+# Negative x moves left, negative y moves up.
+round-text-x=-16
+round-text-y=-75
+
 # Text clock
 label-color=#ff8000
 label-alpha=255

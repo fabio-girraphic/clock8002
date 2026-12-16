@@ -603,6 +603,9 @@ const configHTML = `
                   {{color "SecColor" "Color for the second ring circles." .SecondColor}}
                   {{color "StaticColor" "Color for 12 static \"hour\" markers." .StaticColor}}
                   {{color "CountdownColor" "Color for secondary countdown display." .CountdownColor}}
+                  {{number "RoundTextScale" "Text size in percent (100 = original)." .RoundTextScale}}
+                  {{number "RoundTextX" "Move text horizontally, in pixels of the 1080px clock (negative = left)." .RoundTextX}}
+                  {{number "RoundTextY" "Move text vertically, in pixels of the 1080px clock (negative = up)." .RoundTextY}}
                 </fieldset>
 
                 <fieldset>

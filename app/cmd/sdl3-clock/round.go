@@ -26,6 +26,7 @@ func initRoundClock() {
 
 	log.Printf("BDF font loaded.")
 
+	layoutRoundText()
 	createRings()
 
 	for _, t := range clockTextures {
@@ -50,6 +51,34 @@ func initRoundClock() {
 	}
 
 	log.Printf("Round clock initialized")
+}
+
+// layoutRoundText sizes and positions the "led matrix" grid used for the
+// round clock text, from the round-text-scale and round-text-x/y options.
+// 100 / 0 / 0 is default
+// Scaling is done around the centre of the 1080px clock
+func layoutRoundText() {
+	if options.small {
+		// The small clocks set up their own grid in initTextures()
+		return
+	}
+
+	scale := options.RoundTextScale
+	if scale < 10 {
+		scale = 10
+	} else if scale > 200 {
+		scale = 200
+	}
+
+	spacing := int(math.Round(25 * float64(scale) / 100))
+	f := float32(spacing) / 25
+
+	gridSpacing = spacing
+	gridSize = 20 * f
+	gridStartX = center1080 + (149-center1080)*f + float32(options.RoundTextX)
+	gridStartY = center1080 + (149-center1080)*f + float32(options.RoundTextY)
+
+	log.Printf("Round clock text: scale %d%%, offset %d,%d", scale, options.RoundTextX, options.RoundTextY)
 }
 
 func drawRoundClocks(state *clock.State) {

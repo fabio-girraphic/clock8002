@@ -77,6 +77,9 @@ type clockOptions struct {
 	StaticColor    string `long:"static-color" description:"Color for round clock static circles" default:"#505000"`
 	SecondColor    string `long:"second-color" description:"Color for round clock second circles" default:"#C80000"`
 	CountdownColor string `long:"countdown-color" description:"Color for round clock aux countdowns" default:"#FF0000"`
+	RoundTextScale int    `long:"round-text-scale" description:"Size of the round clock text in percent" default:"100"`
+	RoundTextX     int    `long:"round-text-x" description:"Horizontal offset of the round clock text, in pixels of the 1080px clock" default:"0"`
+	RoundTextY     int    `long:"round-text-y" description:"Vertical offset of the round clock text, in pixels of the 1080px clock" default:"0"`
 
 	// Text clock stuff
 	NumberFont     string `long:"number-font" description:"Font for text clock face numbers" default:"Copse-Regular.ttf"`

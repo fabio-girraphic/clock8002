@@ -308,6 +308,13 @@ func saveHandler(w http.ResponseWriter, r *http.Request) {
 	newOptions.NumberFontSize, err = strconv.Atoi(r.FormValue("NumberFontSize"))
 	errors += util.ValidateNumber(err, "Number font size")
 
+	newOptions.RoundTextScale, err = strconv.Atoi(r.FormValue("RoundTextScale"))
+	errors += util.ValidateNumber(err, "Round clock text size")
+	newOptions.RoundTextX, err = strconv.Atoi(r.FormValue("RoundTextX"))
+	errors += util.ValidateNumber(err, "Round clock text horizontal offset")
+	newOptions.RoundTextY, err = strconv.Atoi(r.FormValue("RoundTextY"))
+	errors += util.ValidateNumber(err, "Round clock text vertical offset")
+
 	alpha, err := strconv.Atoi(r.FormValue("row1-alpha"))
 	errors += util.ValidateNumber(err, "Row1 alpha")
 	newOptions.Row1Alpha = uint8(alpha)

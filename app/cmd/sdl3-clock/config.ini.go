@@ -399,6 +399,14 @@ second-color={{.SecondColor}}
 # Color for the secondary countdown display
 countdown-color={{.CountdownColor}}
 
+# Size of the round clock text, in percent (100 = original size)
+round-text-scale={{.RoundTextScale}}
+
+# Move the round clock text, in pixels of the 1080px clock.
+# Negative x moves left, negative y moves up.
+round-text-x={{.RoundTextX}}
+round-text-y={{.RoundTextY}}
+
 # Text clock
 
 # Color for labels
